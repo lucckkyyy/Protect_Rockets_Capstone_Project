@@ -705,7 +705,9 @@ def loading_screen() -> None:
     st.markdown(
         f'<div class="hero"><div class="rocket">🚀</div><h1>Preparing your <span>mission</span></h1>'
         f'<p>{esc(gl.ROLES[role]["label"])} mission</p></div>', unsafe_allow_html=True)
-    fact = facts.pick(role, 1, exclude=st.session_state.get("last_fact"))[0]
+    last = st.session_state.get("last_fact")
+    shuffled = facts.pick(role, 10)             # works with any version of facts.py
+    fact = next((f for f in shuffled if f != last), shuffled[0])   # never the same fact twice in a row
     st.session_state.last_fact = fact
     st.markdown(
         f'<div class="fact-card"><div class="fk">💡 DID YOU KNOW?</div><div class="ft">{esc(fact)}</div></div>',
