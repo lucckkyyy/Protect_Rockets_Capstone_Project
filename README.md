@@ -86,4 +86,4 @@ Python, Streamlit, Lovable (website), GitHub, Streamlit Community Cloud, Cursor 
 
 All emails in the game are simulated for training. No real links are ever opened.
 
-© 2026 Aryan Rajguru. Aware Rockets was created by Aryan Rajguru.
+
