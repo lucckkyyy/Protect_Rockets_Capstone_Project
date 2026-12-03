@@ -170,6 +170,21 @@ def select_rounds(questions: list[dict], seed: int | None = None, role: str = DE
     return picked
 
 
+FLAG_CHOICES = 4        # red-flag options shown per email (keeps the toolkit short)
+
+
+def flag_choices(q: dict) -> list[str]:
+    """The 4 red-flag options offered for one email: its real warning signs (up to 3) plus decoys.
+
+    Deterministic per email id, so the list does not change while the player is on that email.
+    """
+    real = [t for t in FLAG_OPTIONS if t in q.get("flag_tags", [])][:FLAG_CHOICES - 1]
+    decoys = [t for t in FLAG_OPTIONS if t not in q.get("flag_tags", [])]
+    random.Random(f"flags-{q['id']}").shuffle(decoys)
+    chosen = real + decoys[:FLAG_CHOICES - len(real)]
+    return [t for t in FLAG_OPTIONS if t in chosen]
+
+
 def flag_bonus(selected: list[str] | tuple[str, ...], truth: list[str]) -> int:
     """Bonus points (0..BONUS_MAX_PER_ROUND) for the warning signs the player ticked.
 
@@ -329,13 +344,15 @@ class GameState:
         if choice not in CHOICES:
             raise ValueError(f"Invalid choice: {choice}")
         q = self.current
-        flags = tuple(f for f in dict.fromkeys(flags) if f in FLAG_OPTIONS)
+        offered = flag_choices(q)
+        flags = tuple(f for f in dict.fromkeys(flags) if f in offered)
+        shown_true = tuple(t for t in offered if t in q["flag_tags"])
         correct = choice == q["answer"]
         points = (POINTS_PER_CORRECT - (HINT_COST if hint_used else 0)) if correct else 0
         result = RoundResult(
             q["id"], q["level"], q["focus"], choice, q["answer"], detector_verdict, points,
-            flags_selected=flags, flags_true=tuple(q["flag_tags"]),
-            bonus=flag_bonus(flags, q["flag_tags"]) if correct else 0,
+            flags_selected=flags, flags_true=shown_true,
+            bonus=flag_bonus(flags, list(shown_true)) if correct else 0,
             hint_used=hint_used, tools=tuple(t for t in dict.fromkeys(tools) if t in ("headers", "links")),
             had_links=bool(q.get("links")))
         self.results.append(result)

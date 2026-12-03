@@ -133,6 +133,7 @@ CSS = """
   .ask { display: flex; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
   .ask .panel-title { font-size: 1.3rem; margin: 0; }
   .ask small { color: __SOFT__; display: block; }
+  [class*="st-key-flags_"] button { white-space: normal; height: auto; max-width: 100%; text-align: left; }
   .pip svg { display: block; max-width: 100%; height: auto; overflow: visible;
              filter: drop-shadow(0 0 2px rgba(130,160,255,.7)); }
   .pip.think svg { animation: pip-sway 3.2s ease-in-out infinite; transform-origin: 40% 95%; }
@@ -316,6 +317,9 @@ def sidebar() -> None:
         st.button("🏠 Home", on_click=go_home, use_container_width=True)
         profile = load_profile()
         st.caption(f"🎖️ Rank: **{pstats.rank_for(profile['xp'])}** · {profile['xp']} XP")
+        game = st.session_state.get("game")
+        if game is not None and st.session_state.get("screen") == "play":
+            st.caption(f"🚀 This mission so far: **{game.total_points} pts**  \nYour XP is updated when the mission ends.")
         st.divider()
         st.caption("Part of the Protect Rockets project")
 
@@ -451,11 +455,11 @@ def toolkit(q: dict, game: gl.GameState) -> None:
     if st.session_state.get(f"hint_{i}"):
         st.info(gl.HINTS.get(q["focus"], gl.HINTS["language"]))
     else:
-        st.button(f"💡 Need a hint? (−{gl.HINT_COST} pts if you get it right)", key=f"hintbtn_{i}",
+        st.button(f"💡 Need a hint? (−{gl.HINT_COST} pts)", key=f"hintbtn_{i}",
                   on_click=use_hint, args=(i,))
 
     st.pills(f"🚩 Tap the red flags you can see (optional, up to +{gl.BONUS_MAX_PER_ROUND} bonus)",
-             options=list(gl.FLAG_OPTIONS), format_func=gl.FLAG_OPTIONS.get,
+             options=gl.flag_choices(q), format_func=gl.FLAG_OPTIONS.get,
              selection_mode="multi", key=f"flags_{i}")
 
 
@@ -524,7 +528,8 @@ def points_chips(result: gl.RoundResult) -> str:
     return "".join(chips)
 
 
-def feedback(q: dict, game: gl.GameState) -> None:
+def feedback_main(q: dict, game: gl.GameState) -> None:
+    """Shown right under the email, exactly where the Low/High buttons were."""
     result = game.results[game.index]
     det: detector.DetectionResult = st.session_state.detections[q["id"]]
 
@@ -553,6 +558,15 @@ def feedback(q: dict, game: gl.GameState) -> None:
 
     smart_move(q, game, result)
 
+    last = game.index == game.total_rounds - 1
+    st.button("🏁 See results" if last else "Next email ➜", key="next", type="primary", on_click=next_round,
+              use_container_width=True)
+
+
+def feedback_details(q: dict, game: gl.GameState) -> None:
+    """Explanation, warning signs and detector notes (right-hand column)."""
+    result = game.results[game.index]
+    det: detector.DetectionResult = st.session_state.detections[q["id"]]
     st.markdown("**Why?**")
     st.write(q["explanation"])
     if q["red_flags"]:
@@ -568,10 +582,6 @@ def feedback(q: dict, game: gl.GameState) -> None:
             for f in det.findings:
                 pts = f" (+{f.points})" if f.points else ""
                 st.markdown(f"- **{f.label}**{pts}: {f.detail}" if f.detail else f"- **{f.label}**{pts}")
-
-    last = game.index == game.total_rounds - 1
-    st.button("🏁 See results" if last else "Next email ➜", key="next", type="primary", on_click=next_round,
-              use_container_width=True)
 
 
 def play_screen() -> None:
@@ -593,13 +603,15 @@ def play_screen() -> None:
     left, right = st.columns([3, 2], gap="large")
     with left:
         email_window(q, game)
+        if not game.answered_current:
+            verdict_row(game)
+        else:
+            feedback_main(q, game)
     with right:
         if not game.answered_current:
             toolkit(q, game)
         else:
-            feedback(q, game)
-    if not game.answered_current:
-        verdict_row(game)
+            feedback_details(q, game)
 
 
 # ---------------------------------------------------------------------------
