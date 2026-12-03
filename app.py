@@ -133,7 +133,8 @@ CSS = """
   .ask { display: flex; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
   .ask .panel-title { font-size: 1.3rem; margin: 0; }
   .ask small { color: __SOFT__; display: block; }
-  .pip svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+  .pip svg { display: block; max-width: 100%; height: auto; overflow: visible;
+             filter: drop-shadow(0 0 2px rgba(130,160,255,.7)); }
   .pip.think svg { animation: pip-sway 3.2s ease-in-out infinite; transform-origin: 40% 95%; }
   .pip.happy svg { animation: pip-hop .55s ease-out 3; transform-origin: 40% 95%; }
   .pip.sad svg { animation: pip-shake .5s ease-in-out 2; transform-origin: 40% 95%; }

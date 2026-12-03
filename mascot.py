@@ -1,4 +1,4 @@
-"""Pip, the Aware Rockets cadet penguin: an original mascot drawn as inline SVG.
+"""Pip, the Aware Rockets penguin: an original mascot drawn as inline SVG.
 
 Three moods:
   think  - head tilted, eyes up, one wing on the chin, "Hmm..." thought cloud
@@ -9,7 +9,8 @@ from __future__ import annotations
 
 MOODS = ("think", "happy", "sad")
 
-BLUE, DARK, NAVY, GOLD, WHITE = "#3556C8", "#2A44A0", "#0B1530", "#F5B700", "#F4F7FF"
+BLUE, DARK, NAVY, GOLD, WHITE = "#1E2433", "#2E374D", "#0B1530", "#F5B700", "#F4F7FF"
+CLAW, CLAW_EDGE = "#F2A33A", "#B8710F"
 FONT = "Poppins,Segoe UI,Arial,sans-serif"
 
 
@@ -41,6 +42,12 @@ def _cloud(text: str) -> str:
             f'<ellipse cx="132" cy="24" rx="31" ry="17" fill="#fff"/>'
             f'<text x="132" y="30" text-anchor="middle" font-family="{FONT}" font-weight="700" '
             f'font-size="16" fill="{NAVY}">{text}</text>')
+
+
+def _foot(cx: float) -> str:
+    d = (f"M{cx - 11} 117 Q{cx} 113 {cx + 11} 117 L{cx + 10} 126 L{cx + 6} 120 "
+         f"L{cx} 128 L{cx - 6} 120 L{cx - 10} 126 Z")
+    return f'<path d="{d}" fill="{CLAW}" stroke="{CLAW_EDGE}" stroke-width="1.2" stroke-linejoin="round"/>'
 
 
 def _sparkle(x: float, y: float) -> str:
@@ -85,16 +92,13 @@ def svg(mood: str = "think", width: int = 150) -> str:
         f'<svg class="pip-svg" viewBox="0 0 170 130" width="{width}" xmlns="http://www.w3.org/2000/svg" '
         f'role="img" aria-label="Pip the penguin looks {mood}">',
         '<ellipse cx="60" cy="126" rx="46" ry="3" fill="#000" opacity=".25"/>',
-        f'<ellipse cx="45" cy="123" rx="11" ry="5" fill="{GOLD}"/><ellipse cx="75" cy="123" rx="11" ry="5" fill="{GOLD}"/>',
         f'<circle cx="60" cy="90" r="33" fill="{BLUE}"/><ellipse cx="60" cy="96" rx="22" ry="26" fill="{WHITE}"/>',
+        _foot(44) + _foot(76),
         f'<g transform="translate(0 {p["lift"]}) rotate({p["tilt"]} 60 60)">',
         f'<circle cx="60" cy="42" r="26" fill="{BLUE}"/><ellipse cx="60" cy="48" rx="19" ry="17" fill="{WHITE}"/>',
         p["eyes"],
         f'<polygon points="54,52 66,52 60,60" fill="{GOLD}"/>',
         p["face"],
-        f'<path d="M36 27 Q36 4 60 4 Q84 4 84 27 Z" fill="{NAVY}" stroke="{GOLD}" stroke-width="2"/>',
-        f'<rect x="34" y="24" width="52" height="5" rx="2.5" fill="{GOLD}"/>',
-        f'<text x="60" y="21" text-anchor="middle" font-size="12" fill="{GOLD}">&#9733;</text>',
         '</g>',
         f'<path d="M36 66 Q60 78 84 66 L82 74 Q60 86 38 74 Z" fill="{GOLD}"/>',
         f'<rect x="70" y="72" width="9" height="20" rx="3" fill="{GOLD}" transform="rotate(-8 74 72)"/>',
