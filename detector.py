@@ -7,10 +7,9 @@ The detector looks at four areas:
 
   4. Authentication      (do the SPF / DKIM / DMARC header checks pass?)
 
-Every rule adds points. The total is turned into a verdict:
+Every rule adds points. The total is turned into one of two verdicts:
     0-2  -> Low Risk
-    3-5  -> Suspicious
-    6+   -> High Risk
+    3+   -> High Risk
 
 One urgent word or one unfamiliar sender is NOT enough to call something
 phishing. If the email is missing key fields the result is "Check incomplete"
@@ -45,12 +44,12 @@ INSTITUTIONAL_WORDS = [
     "northfield", "university", "campus", "registrar", "helpdesk", "help desk",
     "it support", "it security", "financial aid", "student", "payroll",
     "scholarship", "dean", "library", "housing", "single sign-on", "bursar",
+    "faculty", "human resources", "benefits", "immigration", "international office", "provost",
 ]
 
-LOW, SUSPICIOUS, HIGH, INCOMPLETE = "Low Risk", "Suspicious", "High Risk", "Check incomplete"
+LOW, HIGH, INCOMPLETE = "Low Risk", "High Risk", "Check incomplete"
 
-HIGH_THRESHOLD = 6
-SUSPICIOUS_THRESHOLD = 3
+HIGH_THRESHOLD = 3     # this many points (or more) = High Risk
 
 # Language patterns: (compiled regex, label)
 URGENCY_PATTERNS = [
@@ -71,13 +70,15 @@ THREAT_RE = re.compile(
     r"\b(suspend(ed)?|terminated?|deactivated?|locked|legal action|lose access|closed)\b", re.I)
 SENSITIVE_RE = re.compile(
     r"((verify|confirm|update|enter|provide|submit).{0,30}(password|credentials|\bpin\b))"
-    r"|social security|\bssn\b|date of birth|student id number|bank account|routing number|card number",
+    r"|social security|\bssn\b|date of birth|passport|student id number|bank account|routing number|card number",
     re.I)
 PAYMENT_RE = re.compile(
     r"gift cards?|wire transfer|registration fee|processing fee|shipping fee|bitcoin|western union",
     re.I)
 GENERIC_GREETING_RE = re.compile(
-    r"\bdear (user|student|customer|member|account holder|applicant)\b", re.I)
+    r"\bdear (user|student|customer|member|account holder|applicant|faculty( member)?|professor|"
+    r"colleague|staff( member)?|researcher|guest( speaker)?|visitor|visiting scholar|principal investigator)\b",
+    re.I)
 REWARD_RE = re.compile(
     r"you'?ve won|you have won|you have been selected|you've been selected|claim your|voucher|"
     r"reward|prize|no experience", re.I)
@@ -329,10 +330,5 @@ def analyze_email(email: dict) -> DetectionResult:
         + analyze_auth(email.get("auth"))
     )
     score = sum(f.points for f in findings)
-    if score >= HIGH_THRESHOLD:
-        verdict = HIGH
-    elif score >= SUSPICIOUS_THRESHOLD:
-        verdict = SUSPICIOUS
-    else:
-        verdict = LOW
+    verdict = HIGH if score >= HIGH_THRESHOLD else LOW
     return DetectionResult(verdict=verdict, score=score, findings=findings)

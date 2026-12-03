@@ -4,6 +4,9 @@
     "level": "easy",
     "answer": "High Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Northfield IT Helpdesk",
     "sender_email": "security-alert@northfield-helpdesk.example",
     "subject": "URGENT: Your account will be suspended in 24 hours",
@@ -40,6 +43,9 @@
     "level": "easy",
     "answer": "Low Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Prof. Martinez",
     "sender_email": "a.martinez@northfield.example",
     "subject": "CS101: Lecture moved to Room 204",
@@ -59,6 +65,11 @@
     "level": "easy",
     "answer": "High Risk",
     "focus": "language",
+    "roles": [
+      "student",
+      "professor",
+      "visitor"
+    ],
     "sender_name": "Prize Desk",
     "sender_email": "winner@mail-rewards.example",
     "subject": "You've won a $500 gift card!",
@@ -94,6 +105,11 @@
     "level": "easy",
     "answer": "Low Risk",
     "focus": "links",
+    "roles": [
+      "student",
+      "professor",
+      "visitor"
+    ],
     "sender_name": "Northfield Library",
     "sender_email": "library@northfield.example",
     "subject": "Library hours extended during finals",
@@ -116,8 +132,11 @@
   {
     "id": "E5",
     "level": "easy",
-    "answer": "Suspicious",
+    "answer": "High Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Campus Bookstore Deals",
     "sender_email": "deals@bookstore-offers.example",
     "subject": "Textbooks up to 60% off - this week only!",
@@ -132,7 +151,7 @@
       "Name says 'Campus' but the domain is not the university's",
       "'This week only' sales pressure"
     ],
-    "explanation": "It is not clearly malicious, but it uses a campus-sounding name from an outside domain. Check the official bookstore website directly instead of using the email's link.",
+    "explanation": "It sounds like the campus bookstore, but it comes from an outside domain and pushes a 'this week only' sale. Unexpected offers like this are a common way to send you to look-alike shops. Go to the official bookstore website yourself instead of using the email's link.",
     "auth": {
       "spf": "pass",
       "dkim": "pass",
@@ -146,8 +165,11 @@
   {
     "id": "E6",
     "level": "easy",
-    "answer": "Suspicious",
+    "answer": "High Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Student Survey Team",
     "sender_email": "survey@campus-feedback.example",
     "subject": "Complete a 2-minute survey for a coffee voucher",
@@ -163,7 +185,7 @@
       "Generic greeting ('Dear Student')",
       "Reward used as bait"
     ],
-    "explanation": "Surveys are a common way to collect personal data. Because the sender is not on the university domain, treat it with caution and confirm with the student office.",
+    "explanation": "Surveys with a reward are a classic way to collect personal details. The sender is not on the university domain and the greeting is generic. Check with the student office before clicking anything.",
     "auth": {
       "spf": "pass",
       "dkim": "none",
@@ -178,8 +200,11 @@
   {
     "id": "M1",
     "level": "medium",
-    "answer": "Suspicious",
+    "answer": "High Risk",
     "focus": "language",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Jane Holloway, Remote Staffing",
     "sender_email": "jane.holloway.jobs@freemail.example",
     "subject": "Flexible remote assistant job - no experience needed",
@@ -190,7 +215,7 @@
       "Unrealistic pay for little work",
       "No company details or job description"
     ],
-    "explanation": "Fake job offers target students who need money. Vague roles, high pay and a free mail address are classic signs. Verify real jobs through the university career centre.",
+    "explanation": "Fake job offers target students who need money. Vague roles, high pay, a free mail address and a request for your phone number are classic signs. Real jobs are posted through the university career centre.",
     "auth": {
       "spf": "pass",
       "dkim": "none",
@@ -206,6 +231,9 @@
     "level": "medium",
     "answer": "High Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Northfield Scholarship Committee",
     "sender_email": "scholarships@northfield-awards.example",
     "subject": "You've been selected for a $2,000 scholarship",
@@ -239,6 +267,9 @@
     "level": "medium",
     "answer": "Low Risk",
     "focus": "links",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Office of the Registrar",
     "sender_email": "registrar@northfield.example",
     "subject": "Spring registration opens December 1",
@@ -261,8 +292,13 @@
   {
     "id": "M4",
     "level": "medium",
-    "answer": "Suspicious",
+    "answer": "High Risk",
     "focus": "links",
+    "roles": [
+      "student",
+      "professor",
+      "visitor"
+    ],
     "sender_name": "Parcel Service",
     "sender_email": "tracking@parcel-notify.example",
     "subject": "Your package could not be delivered",
@@ -279,7 +315,7 @@
       "Deadline pressure",
       "You may not be expecting a parcel"
     ],
-    "explanation": "Delivery notices are a very common lure. If you are not expecting a parcel, go to the courier's official site yourself rather than using the link.",
+    "explanation": "Delivery notices are one of the most common lures. This one has a generic greeting, a deadline and an unencrypted link. If you are not expecting a parcel, go to the courier's official site yourself instead of using the link.",
     "auth": {
       "spf": "pass",
       "dkim": "none",
@@ -296,6 +332,11 @@
     "level": "medium",
     "answer": "High Risk",
     "focus": "sender",
+    "roles": [
+      "student",
+      "professor",
+      "visitor"
+    ],
     "sender_name": "Payroll Department",
     "sender_email": "payroll@northfield.example.hr-portal.example",
     "subject": "Update your direct deposit details",
@@ -322,6 +363,9 @@
     "level": "medium",
     "answer": "Low Risk",
     "focus": "links",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Chess Club",
     "sender_email": "chess@northfield.example",
     "subject": "Meeting this Thursday at 6 PM",
@@ -346,6 +390,11 @@
     "level": "hard",
     "answer": "High Risk",
     "focus": "links",
+    "roles": [
+      "student",
+      "professor",
+      "visitor"
+    ],
     "sender_name": "Northfield Single Sign-On",
     "sender_email": "no-reply@northfie1d.example",
     "subject": "Your session has expired",
@@ -377,6 +426,9 @@
     "level": "hard",
     "answer": "High Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Professor Chen",
     "sender_email": "j.chen@northfield.example",
     "reply_to": "j.chen.northfield@freemail.example",
@@ -405,6 +457,9 @@
     "level": "hard",
     "answer": "Low Risk",
     "focus": "links",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Financial Aid Office",
     "sender_email": "finaid@northfield.example",
     "subject": "Your aid package has been updated",
@@ -429,6 +484,9 @@
     "level": "hard",
     "answer": "High Risk",
     "focus": "links",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Northfield IT Security",
     "sender_email": "mfa-team@northfield.example",
     "subject": "Action needed: set up multi-factor authentication",
@@ -457,8 +515,12 @@
   {
     "id": "H5",
     "level": "hard",
-    "answer": "Suspicious",
+    "answer": "High Risk",
     "focus": "language",
+    "roles": [
+      "professor",
+      "visitor"
+    ],
     "sender_name": "Dr. Priya Nair",
     "sender_email": "priya.nair@research-symposium.example",
     "subject": "Invitation: invited speaker at International Symposium",
@@ -474,7 +536,7 @@
       "Asks for a fee up front",
       "No verifiable organisation behind it"
     ],
-    "explanation": "Predatory conferences flatter you and then charge a fee. It may be a scam or just low quality, so check the organisers independently before paying or replying.",
+    "explanation": "Predatory conferences flatter you and then charge a fee. The invitation is unsolicited, asks for money up front and has no verifiable organisation behind it. Check the organisers independently before paying or replying.",
     "auth": {
       "spf": "pass",
       "dkim": "none",
@@ -488,8 +550,11 @@
   {
     "id": "H6",
     "level": "hard",
-    "answer": "Suspicious",
+    "answer": "High Risk",
     "focus": "links",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Alex Rivera",
     "sender_email": "alex.rivera@northfield.example",
     "subject": "Shared a document with you",
@@ -519,6 +584,9 @@
     "level": "easy",
     "answer": "High Risk",
     "focus": "language",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Student Loan Relief Office",
     "sender_email": "relief@loan-forgiveness-center.example",
     "subject": "Your student loan qualifies for 100% forgiveness",
@@ -553,6 +621,9 @@
     "level": "medium",
     "answer": "High Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Bursar Office Refunds",
     "sender_email": "refunds@northfeld.example",
     "subject": "You have a tuition refund of $842 waiting",
@@ -583,8 +654,11 @@
   {
     "id": "N3",
     "level": "medium",
-    "answer": "Suspicious",
+    "answer": "High Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Housing Selection Team",
     "sender_email": "housing-select@campus-living.example",
     "subject": "Room selection closes tonight!",
@@ -608,13 +682,18 @@
       "Official-sounding name from a non-university domain",
       "Pressure to act tonight"
     ],
-    "explanation": "Housing deadlines are a real worry for students, which scammers exploit. Check the dates in the official housing portal rather than trusting an outside domain."
+    "explanation": "Housing deadlines are a real worry for students, which scammers exploit. The sender uses an official-sounding name on an outside domain and pushes you to act tonight. Check the dates in the official housing portal instead."
   },
   {
     "id": "N4",
     "level": "hard",
     "answer": "High Risk",
     "focus": "links",
+    "roles": [
+      "student",
+      "professor",
+      "visitor"
+    ],
     "sender_name": "Campus Parking Services",
     "sender_email": "parking@campus-parking-pay.example",
     "subject": "Unpaid parking violation - $65",
@@ -647,6 +726,9 @@
     "level": "easy",
     "answer": "Low Risk",
     "focus": "sender",
+    "roles": [
+      "student"
+    ],
     "sender_name": "Residence Life",
     "sender_email": "reslife@northfield.example",
     "subject": "Move-out reminders for winter break",
@@ -671,6 +753,11 @@
     "level": "hard",
     "answer": "Low Risk",
     "focus": "language",
+    "roles": [
+      "student",
+      "professor",
+      "visitor"
+    ],
     "sender_name": "Northfield IT Services",
     "sender_email": "it-notices@northfield.example",
     "subject": "Scheduled maintenance on Saturday",
@@ -684,5 +771,653 @@
     "flag_tags": [],
     "red_flags": [],
     "explanation": "The word 'password' appears, but only in a warning. Look at what the email actually asks you to do: nothing. A good rule is to judge the request, not just keywords."
+  },
+  {
+    "id": "P1",
+    "level": "easy",
+    "answer": "High Risk",
+    "focus": "sender",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Faculty IT Helpdesk",
+    "sender_email": "storage-alert@northfield-faculty.example",
+    "subject": "Faculty mailbox 98% full - action required",
+    "body": "Dear Faculty Member,\n\nYour university mailbox is almost full. Incoming messages, including student emails and grade notifications, will be rejected within 24 hours unless you increase your storage quota.\n\nSign in below to upgrade your mailbox for free.\n\nFaculty IT Helpdesk",
+    "links": [
+      {
+        "text": "https://mail.northfield.example/quota",
+        "url": "http://northfield-faculty.example/quota"
+      }
+    ],
+    "red_flags": [
+      "Sender domain is northfield-faculty.example, not northfield.example",
+      "Threat that your mail will be rejected",
+      "Pressure to act within 24 hours",
+      "Generic greeting ('Dear Faculty Member')",
+      "Link text does not match the real destination"
+    ],
+    "explanation": "Real IT teams do not threaten to block your mail over storage and never ask you to sign in through an emailed link. The sender's domain only imitates the university's.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "sender",
+      "urgency",
+      "link",
+      "generic"
+    ]
+  },
+  {
+    "id": "P2",
+    "level": "easy",
+    "answer": "Low Risk",
+    "focus": "links",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Faculty Senate",
+    "sender_email": "senate@northfield.example",
+    "subject": "Faculty Senate meeting: agenda for December 4",
+    "body": "Hello colleagues,\n\nThe next Faculty Senate meeting is on Thursday, December 4 at 3:30 PM in the Founders Hall boardroom. The agenda and last month's minutes are on the senate page.\n\nPlease let us know by Monday if you plan to attend in person.\n\nFaculty Senate Office",
+    "links": [
+      {
+        "text": "Senate agenda",
+        "url": "https://senate.northfield.example/agenda"
+      }
+    ],
+    "red_flags": [],
+    "explanation": "This is a routine message from a real university address. The link goes to a northfield.example page, nothing is asked of you except an RSVP, and every authentication check passes.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": []
+  },
+  {
+    "id": "P3",
+    "level": "easy",
+    "answer": "High Risk",
+    "focus": "language",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Dr. Marcus Hale",
+    "sender_email": "editor@global-science-journal.example",
+    "subject": "Fast-track publication of your paper - limited slots",
+    "body": "Dear Esteemed Professor,\n\nWe read your recent work and invite you to publish in the Global Journal of Advanced Science. Your paper can be published within 3 days. A small article processing fee of $299 applies, payable by wire transfer. Only 4 slots remain this month, so respond today!\n\nBest regards,\nDr. Marcus Hale",
+    "links": [
+      {
+        "text": "Submit your paper",
+        "url": "https://global-science-journal.example/submit"
+      }
+    ],
+    "red_flags": [
+      "Unsolicited flattery from an unknown journal",
+      "Asks for a $299 fee by wire transfer",
+      "'Only 4 slots remain' pressure",
+      "No editorial board or publisher details"
+    ],
+    "explanation": "Predatory journals flatter researchers, promise instant publication and then charge fees. Real journals do not email you a wire-transfer request.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "money",
+      "offer",
+      "urgency"
+    ]
+  },
+  {
+    "id": "P4",
+    "level": "medium",
+    "answer": "High Risk",
+    "focus": "language",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Federal Research Grants Office",
+    "sender_email": "grants@grants-review-portal.example",
+    "subject": "Your grant eligibility review - submit within 48 hours",
+    "body": "Dear Principal Investigator,\n\nYour department has been pre-selected for a supplemental research grant of up to $75,000. To confirm eligibility, verify your login credentials and faculty ID number within 48 hours.\n\nFederal Research Grants Office",
+    "links": [
+      {
+        "text": "Verify eligibility",
+        "url": "https://grants-review-portal.example/login"
+      }
+    ],
+    "red_flags": [
+      "Unsolicited 'pre-selected' grant offer",
+      "Asks you to verify login credentials and faculty ID",
+      "48-hour deadline",
+      "Sender is an unfamiliar outside domain"
+    ],
+    "explanation": "Funders do not pre-select you by email or ask for your university log-in. Grant opportunities come through your research office or the funder's official portal.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "sender",
+      "sensitive",
+      "offer",
+      "urgency"
+    ]
+  },
+  {
+    "id": "P5",
+    "level": "medium",
+    "answer": "High Risk",
+    "focus": "links",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Jordan Ellis",
+    "sender_email": "jordan.ellis.parent@freemail.example",
+    "subject": "URGENT: Grade appeal for my son's final exam",
+    "body": "Dear Professor,\n\nMy son received an unfair grade in your course and I am filing a formal appeal. All the evidence is in the file below. Please open it and sign in to view the complaint form today, otherwise I will contact the Dean.\n\nJordan Ellis",
+    "links": [
+      {
+        "text": "GradeAppeal_Evidence.pdf",
+        "url": "https://file-drop-docs.example/appeal/evidence"
+      }
+    ],
+    "red_flags": [
+      "Free mail address from someone you cannot verify",
+      "Pressure: 'today' and a threat to go to the Dean",
+      "Link labelled as a PDF actually goes to a file-sharing site that wants a sign-in",
+      "Generic greeting"
+    ],
+    "explanation": "Attackers love emotional situations. A 'PDF' that asks you to sign in is a log-in page in disguise. Grade appeals go through the registrar, and student records cannot be discussed with a parent by email anyway.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "sender",
+      "urgency",
+      "link",
+      "generic"
+    ]
+  },
+  {
+    "id": "P6",
+    "level": "medium",
+    "answer": "Low Risk",
+    "focus": "language",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Faculty Book Services",
+    "sender_email": "facultybooks@northfield.example",
+    "subject": "Spring textbook adoption: confirm your course list by Dec 15",
+    "body": "Hello,\n\nThe bookstore is collecting Spring textbook adoptions. Please review and update your course list in the faculty portal by December 15 so books are on the shelves for the first week of class.\n\nIf you have questions, call the bookstore. We will never ask for your password by email.\n\nFaculty Book Services",
+    "links": [
+      {
+        "text": "Faculty portal",
+        "url": "https://portal.northfield.example/adoptions"
+      }
+    ],
+    "red_flags": [],
+    "explanation": "It mentions a date, but it is a normal planning deadline, not a threat. The sender is a real university address, the link matches it, and the email itself says it will never ask for your password.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": []
+  },
+  {
+    "id": "P7",
+    "level": "medium",
+    "answer": "High Risk",
+    "focus": "sender",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Faculty Benefits Team",
+    "sender_email": "benefits@northfield-hr.example",
+    "subject": "Benefits enrollment closes tonight - confirm your details",
+    "body": "Dear Faculty,\n\nOpen enrollment for health and retirement benefits closes tonight. To keep your coverage, confirm your Social Security number and date of birth in the form below. Late changes are not possible.\n\nFaculty Benefits Team",
+    "links": [
+      {
+        "text": "Confirm enrollment",
+        "url": "https://northfield-hr.example/benefits"
+      }
+    ],
+    "red_flags": [
+      "Sender domain is northfield-hr.example, not northfield.example",
+      "'Closes tonight' pressure",
+      "Asks for your Social Security number and date of birth",
+      "Generic greeting ('Dear Faculty')"
+    ],
+    "explanation": "HR will not collect your Social Security number through an emailed form. Look-alike HR and benefits domains are a favourite way to steal identities.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "sender",
+      "urgency",
+      "sensitive",
+      "generic"
+    ]
+  },
+  {
+    "id": "P8",
+    "level": "hard",
+    "answer": "High Risk",
+    "focus": "sender",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Dean Whitfield",
+    "sender_email": "dean.whitfield@northfield.example",
+    "reply_to": "dwhitfield.office@freemail.example",
+    "subject": "Need your help - confidential",
+    "body": "Hi,\n\nI'm heading into a board meeting and can't take calls. I need 5 gift cards ($100 each) for faculty award winners today. Please buy them and send me the codes. Keep this between us until the announcement. I'll reimburse you right away.\n\nDean Whitfield",
+    "links": [],
+    "red_flags": [
+      "Reply-To is a free mail address, not the Dean's university address",
+      "Asks for gift-card codes",
+      "'Can't take calls' and 'keep this between us' to stop you checking",
+      "Email authentication (SPF/DMARC) failed"
+    ],
+    "explanation": "The sender name and address look right, but the Reply-To and the failed authentication show the Dean's name is being faked. Requests for gift cards from a boss are one of the most common scams. Phone the Dean's office using a number you already have.",
+    "auth": {
+      "spf": "fail",
+      "dkim": "none",
+      "dmarc": "fail"
+    },
+    "flag_tags": [
+      "replyto",
+      "money",
+      "urgency",
+      "auth"
+    ]
+  },
+  {
+    "id": "P9",
+    "level": "hard",
+    "answer": "Low Risk",
+    "focus": "language",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Office of Research Compliance",
+    "sender_email": "irb@northfield.example",
+    "subject": "Action required: IRB protocol renewal due December 12",
+    "body": "Hello,\n\nYour IRB protocol #2025-117 expires on December 12. To keep your study active, submit the continuing review form in the research portal before that date. If your study has ended, you can close it in the same place.\n\nFor help, contact the compliance office using the number on our website. We will never ask for your password by email.\n\nOffice of Research Compliance",
+    "links": [
+      {
+        "text": "Research portal",
+        "url": "https://research.northfield.example/irb"
+      }
+    ],
+    "red_flags": [],
+    "explanation": "'Action required' and a deadline can sound alarming, but everything checks out: a real university sender, a link to the university's own portal, passing authentication and no request for secrets. Urgent wording alone does not make an email phishing.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": []
+  },
+  {
+    "id": "P10",
+    "level": "hard",
+    "answer": "High Risk",
+    "focus": "links",
+    "roles": [
+      "professor"
+    ],
+    "sender_name": "Research Collaboration Network",
+    "sender_email": "invites@research-collab-hub.example",
+    "subject": "Dr. Lee invited you to join the Midwest Learning Sciences Consortium",
+    "body": "Hello,\n\nDr. Lee has invited you to join a shared workspace for a new multi-university study. Use your university single sign-on to accept the invitation and view the draft proposal.",
+    "links": [
+      {
+        "text": "https://sso.northfield.example/accept-invite",
+        "url": "https://sso.northfield.example@collab-hub-login.example/accept"
+      }
+    ],
+    "red_flags": [
+      "The link contains '@': the browser ignores everything before it and goes to collab-hub-login.example",
+      "Link text pretends to be your university sign-on",
+      "Asks for your university log-in on an outside site"
+    ],
+    "explanation": "The part of a web address before '@' is ignored by the browser, so this link really goes to collab-hub-login.example. It is designed to steal your single sign-on password.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": [
+      "link"
+    ]
+  },
+  {
+    "id": "V1",
+    "level": "easy",
+    "answer": "High Risk",
+    "focus": "sender",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "Immigration Services Verification",
+    "sender_email": "verify@visa-document-center.example",
+    "subject": "Visiting scholar visa documents: verify your passport details",
+    "body": "Dear Visiting Scholar,\n\nWe need to verify your passport number, date of birth and visa number to keep your visiting scholar status active. Failure to confirm within 72 hours may result in cancellation of your university access.\n\nImmigration Services Team",
+    "links": [
+      {
+        "text": "Verify documents",
+        "url": "https://visa-document-center.example/verify"
+      }
+    ],
+    "red_flags": [
+      "Sender is not the university's international office",
+      "Asks for passport, visa number and date of birth",
+      "72-hour deadline with a threat",
+      "Generic greeting ('Dear Visiting Scholar')"
+    ],
+    "explanation": "Your visa status is handled by the university's international office and the immigration authorities, never by an emailed verification form. Do not send passport details to unknown senders.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "sender",
+      "sensitive",
+      "urgency",
+      "generic"
+    ]
+  },
+  {
+    "id": "V2",
+    "level": "easy",
+    "answer": "Low Risk",
+    "focus": "sender",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "International Scholar Services",
+    "sender_email": "international@northfield.example",
+    "subject": "Welcome to Northfield! Visiting scholar orientation on Monday",
+    "body": "Hello,\n\nWelcome to Northfield! Your visiting scholar orientation is on Monday at 10:00 AM in the International Center, room 12. We will cover parking, library access and how to get your faculty ID card.\n\nPlease bring a photo ID to the session. You do not need to send us any documents beforehand.\n\nInternational Scholar Services",
+    "links": [
+      {
+        "text": "Orientation details",
+        "url": "https://international.northfield.example/orientation"
+      }
+    ],
+    "red_flags": [],
+    "explanation": "A genuine welcome message: it comes from a real university address, the link matches, you are not asked to send anything sensitive, and authentication passes.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": []
+  },
+  {
+    "id": "V3",
+    "level": "easy",
+    "answer": "High Risk",
+    "focus": "language",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "Finance Honorarium Desk",
+    "sender_email": "honorarium.payments@freemail.example",
+    "subject": "Your $1,500 honorarium is ready - send bank details",
+    "body": "Dear Guest Speaker,\n\nThank you for your visit. Your honorarium of $1,500 is ready to be paid. To receive it today, reply with your full name, bank account number and routing number.\n\nFinance Honorarium Desk",
+    "links": [],
+    "red_flags": [
+      "Official-sounding desk using a free mail address",
+      "Asks you to reply with bank account details",
+      "Generic greeting ('Dear Guest Speaker')",
+      "Pushes you to send details 'today'"
+    ],
+    "explanation": "Universities pay honoraria through secure payment systems set up with your host department, not by asking for bank details in a reply to a free-mail address.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "sender",
+      "sensitive",
+      "generic",
+      "urgency"
+    ]
+  },
+  {
+    "id": "V4",
+    "level": "medium",
+    "answer": "High Risk",
+    "focus": "language",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "Visiting Faculty Housing",
+    "sender_email": "housing@faculty-stays.example",
+    "subject": "Furnished apartment near campus - deposit needed to hold it",
+    "body": "Hello,\n\nWe have a furnished apartment five minutes from campus reserved for visiting faculty. To hold it for your stay, please send the $1,200 deposit by wire transfer within 24 hours. We cannot show the apartment in person, but the photos are on our site.\n\nVisiting Faculty Housing",
+    "links": [
+      {
+        "text": "See photos",
+        "url": "https://faculty-stays.example/apartment"
+      }
+    ],
+    "red_flags": [
+      "Official-sounding name on an outside domain",
+      "Deposit by wire transfer",
+      "24-hour deadline",
+      "Apartment cannot be viewed in person"
+    ],
+    "explanation": "Rental scams target newcomers who cannot visit in person. A wire-transfer deposit for a place you have not seen is a major red flag. Ask your host department or the university housing office for trusted listings.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "sender",
+      "money",
+      "urgency"
+    ]
+  },
+  {
+    "id": "V5",
+    "level": "medium",
+    "answer": "Low Risk",
+    "focus": "sender",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "Parking and Transportation",
+    "sender_email": "parking@northfield.example",
+    "subject": "Your visiting faculty parking permit is ready for pickup",
+    "body": "Hello,\n\nYour parking permit for Lot C is ready. Pick it up at the Parking Office (Monday to Friday, 8 AM to 4 PM) and bring your faculty ID. Permit details and a campus map are on the parking website.\n\nParking and Transportation Services",
+    "links": [
+      {
+        "text": "Parking website",
+        "url": "https://parking.northfield.example/visitors"
+      }
+    ],
+    "red_flags": [],
+    "explanation": "Everything matches: a real university sender, a link to the university's parking site, passing authentication, and a request to collect something in person, not to pay or log in.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": []
+  },
+  {
+    "id": "V6",
+    "level": "medium",
+    "answer": "High Risk",
+    "focus": "links",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "Department Events Team",
+    "sender_email": "calendar-invite@northfield-department.example",
+    "subject": "Seminar invitation: please sign in to confirm attendance",
+    "body": "Dear Guest,\n\nYou have been invited to the department seminar next week. Enter your username and password to confirm your attendance and see the schedule.\n\nDepartment Events Team",
+    "links": [
+      {
+        "text": "https://events.northfield.example/seminar",
+        "url": "https://northfield-department.example/seminar/login"
+      }
+    ],
+    "red_flags": [
+      "Sender domain imitates the university's",
+      "Link text does not match the real destination",
+      "Asks for your username and password just to RSVP",
+      "Generic greeting ('Dear Guest')"
+    ],
+    "explanation": "You never need your password to RSVP for a seminar. The link text shows a university address but the real destination is a look-alike domain built to capture your log-in.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "none"
+    },
+    "flag_tags": [
+      "sender",
+      "sensitive",
+      "link",
+      "generic"
+    ]
+  },
+  {
+    "id": "V7",
+    "level": "medium",
+    "answer": "Low Risk",
+    "focus": "links",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "IT Services",
+    "sender_email": "it-guest@northfield.example",
+    "subject": "Guest Wi-Fi setup for visiting scholars",
+    "body": "Hello,\n\nVisiting scholars can connect to the Northfield-Guest Wi-Fi network using the temporary username on your welcome letter. Only connect to that exact network name and ignore similar-looking ones. If you have trouble connecting, visit the IT help desk in the library, ground floor.\n\nFor your security, IT will never ask for your password by email.\n\nNorthfield IT Services",
+    "links": [
+      {
+        "text": "Wi-Fi instructions",
+        "url": "https://it.northfield.example/guest-wifi"
+      }
+    ],
+    "red_flags": [],
+    "explanation": "A helpful, legitimate message. It comes from a real university address, links to the university's own IT site, passes authentication and even warns you about look-alike networks.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": []
+  },
+  {
+    "id": "V8",
+    "level": "hard",
+    "answer": "High Risk",
+    "focus": "links",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "Travel Reimbursement",
+    "sender_email": "reimbursements@northfie1d.example",
+    "subject": "Your travel reimbursement is approved - sign in to release funds",
+    "body": "Hello,\n\nYour travel reimbursement of $684 has been approved. Please sign in to the finance portal to review and release the payment to your account.\n\nFinance Office",
+    "links": [
+      {
+        "text": "https://finance.northfield.example/reimbursements",
+        "url": "https://finance.northfie1d.example/login"
+      }
+    ],
+    "red_flags": [
+      "Sender and link use 'northfie1d' (the letter l swapped for the number 1)",
+      "Link text shows the real university site but goes to the look-alike",
+      "Authentication passes only for the attacker's own look-alike domain"
+    ],
+    "explanation": "Good news about money is a classic lure. Look closely at the domain: 'northfie1d' has a digit 1 instead of an l. Authentication passes because the attacker owns that look-alike domain.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": [
+      "sender",
+      "link"
+    ]
+  },
+  {
+    "id": "V9",
+    "level": "hard",
+    "answer": "Low Risk",
+    "focus": "language",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "Northfield IT Accounts",
+    "sender_email": "it-accounts@northfield.example",
+    "subject": "Your temporary account expires December 31 - request an extension",
+    "body": "Hello,\n\nYour temporary visiting scholar account will expire on December 31. If you need access after that date, ask your host department to submit an extension request in the accounts portal before December 20.\n\nThis message is sent automatically. IT will never ask for your password by email.\n\nNorthfield IT Accounts",
+    "links": [
+      {
+        "text": "Accounts portal",
+        "url": "https://accounts.northfield.example/extend"
+      }
+    ],
+    "red_flags": [],
+    "explanation": "It mentions an expiry date, but it is a routine notice: real sender, link to the university's own portal, passing authentication, and the action is for your host department, not a request for your credentials.",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "flag_tags": []
+  },
+  {
+    "id": "V10",
+    "level": "hard",
+    "answer": "High Risk",
+    "focus": "sender",
+    "roles": [
+      "visitor"
+    ],
+    "sender_name": "Prof. Elena Brandt (Host)",
+    "sender_email": "e.brandt@northfield.example",
+    "reply_to": "e.brandt.northfield@freemail.example",
+    "subject": "Invitation letter - need your passport scan",
+    "body": "Hi,\n\nI'm travelling and can't log in to the university system. For your invitation letter, please reply with a photo of your passport and your home address as soon as possible. Send it to my personal address, it's faster.\n\nElena",
+    "links": [],
+    "red_flags": [
+      "Reply-To is a free mail address, not your host's university address",
+      "Asks for a passport photo and home address",
+      "'Send it to my personal address' avoids official systems",
+      "Email authentication (SPF/DMARC) failed"
+    ],
+    "explanation": "The sender looks like your host, but the Reply-To and failed authentication show the name has been spoofed. Confirm any request for identity documents with your host by phone or in person before sending anything.",
+    "auth": {
+      "spf": "fail",
+      "dkim": "none",
+      "dmarc": "fail"
+    },
+    "flag_tags": [
+      "replyto",
+      "sensitive",
+      "auth"
+    ]
   }
 ]

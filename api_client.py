@@ -7,7 +7,7 @@ down or replies with something unexpected, the result is clearly shown as
 
 Expected request  (POST, JSON):  {"sender_name", "sender_email", "reply_to", "subject", "body",
                                   "links": [...], "auth": {"spf", "dkim", "dmarc"}}
-Expected response (JSON):        {"verdict": "Low Risk" | "Suspicious" | "High Risk",
+Expected response (JSON):        {"verdict": "Low Risk" | "High Risk",
                                   "score": 0, "reasons": ["...", "..."]}
 """
 
@@ -20,7 +20,9 @@ import urllib.request
 
 import detector
 
-VALID_VERDICTS = (detector.LOW, detector.SUSPICIOUS, detector.HIGH)
+VALID_VERDICTS = (detector.LOW, detector.HIGH)
+# Older services may still answer with a middle level: the game treats it as High Risk.
+LEGACY_VERDICTS = {"Suspicious": detector.HIGH}
 
 
 def remote_url() -> str:
@@ -44,6 +46,7 @@ def call_remote_detector(email: dict, url: str, timeout: float = 5.0) -> detecto
             message=f"Detection service unavailable ({type(exc).__name__}).")
 
     verdict = data.get("verdict") if isinstance(data, dict) else None
+    verdict = LEGACY_VERDICTS.get(verdict, verdict)
     if verdict not in VALID_VERDICTS:
         return detector.DetectionResult(
             verdict=detector.INCOMPLETE, score=0, complete=False,

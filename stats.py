@@ -14,13 +14,27 @@ from pathlib import Path
 DEFAULT_PATH = Path(__file__).with_name("player_stats.json")
 
 # (minimum XP, rank title). XP = classification points + spotter bonus from every game.
-RANKS = [(0, "Rookie"), (600, "Analyst"), (1800, "Defender"), (3600, "Guardian")]
+RANKS = [(0, "Cadet"), (600, "Navigator"), (1800, "Pilot"), (3600, "Commander")]
 
 EMPTY = {
     "games_played": 0, "best_score": 0, "xp": 0,
     "total_correct": 0, "total_answered": 0,
     "current_streak": 0, "best_streak": 0,
 }
+
+
+def is_local_host(host: str) -> bool:
+    """True when the game is opened on this computer (localhost), False when it is hosted online.
+
+    A hosted copy (for example Streamlit Cloud) is shared by everybody, so the app keeps each
+    visitor's rank in their own browser session instead of one file that all visitors would share.
+    """
+    name = (host or "").strip().lower()
+    if name.startswith("["):                      # IPv6 such as [::1]:8501
+        name = name.split("]")[0] + "]"
+    else:
+        name = name.split(":")[0]
+    return name in ("", "localhost", "127.0.0.1", "[::1]")
 
 
 def stats_path() -> Path:
