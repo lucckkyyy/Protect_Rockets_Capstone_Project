@@ -318,7 +318,7 @@ def home_screen() -> None:
         <p>Can you spot the phish? Investigate fictional emails, make the call and protect your campus inbox.</p>
         </div>""", unsafe_allow_html=True)
 
-    st.markdown('<div class="step-title"><b>1</b>Who is boarding?</div>', unsafe_allow_html=True)
+    st.markdown('<div class="step-title"><b>1</b>Who&#39;s playing?</div>', unsafe_allow_html=True)
     cols = st.columns(3)
     chosen = st.session_state.role
     for col, (key, info) in zip(cols, gl.ROLES.items()):
@@ -331,11 +331,7 @@ def home_screen() -> None:
             st.button("✓ Selected" if sel else "Choose", key=f"role_{key}", on_click=choose_role,
                       args=(key,), type="primary" if sel else "secondary", use_container_width=True)
 
-    st.markdown('<div class="step-title"><b>2</b>Pick a call sign (optional)</div>', unsafe_allow_html=True)
-    st.text_input("Your first name or nickname", key="player_name", max_chars=20,
-                  placeholder="e.g. Aryan", label_visibility="collapsed")
-
-    st.markdown('<div class="step-title"><b>3</b>Launch</div>', unsafe_allow_html=True)
+    st.markdown('<div class="step-title"><b>2</b>Launch</div>', unsafe_allow_html=True)
     if chosen:
         st.caption(f"You will get emails written for a **{gl.ROLES[chosen]['label'].lower()}**.")
     else:
@@ -345,7 +341,7 @@ def home_screen() -> None:
         st.button("🚀 Launch mission", key="launch", type="primary", on_click=start_game,
                   disabled=chosen is None, use_container_width=True)
 
-    st.markdown('<div class="step-title">How a mission works</div>', unsafe_allow_html=True)
+    st.markdown('<div class="step-title">How the mission works</div>', unsafe_allow_html=True)
     t1, t2, t3, t4 = st.columns(4)
     for col, icon, title, text in (
             (t1, "🔎", "Investigate", "Open the toolkit: check the headers and see where links really go."),
