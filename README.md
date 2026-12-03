@@ -22,7 +22,7 @@ A capstone project to protect college students from phishing emails and maliciou
 
 ## What's done so far
 
-### Aware Rockets (the game), by Aryan
+### Aware Rockets (the game)- Aryan Rajguru
 - I built the whole game from scratch in Python and Streamlit.
 - I wrote a rule-based phishing detector that checks the sender, the wording, the links and SPF/DKIM/DMARC results, and the game compares your answer against it.
 - I wrote 44 email scenarios: 7 shared by every role, 10 for professors, 10 for visiting faculty, and the rest for students. They include legitimate emails with alarming wording so players don't just call everything a scam.
@@ -35,10 +35,6 @@ A capstone project to protect college students from phishing emails and maliciou
 - I designed the UToledo blue-and-gold theme and made it work on iPad and phone.
 - I wrote 104 automated tests and tested the game in a real browser.
 - I deployed it on Streamlit Community Cloud and published the playable link.
-
-### Project setup, by Aryan
-- I created this GitHub repo and wrote the team plan: who owns what, which tools we use, and the budget.
-- I picked the names Aware Rockets and Protect Rockets and planned the website structure.
 
 ### Protect Rockets tool and website
 - Add progress here (Ashton for the tool, Waleed and Ahmad for the website).
