@@ -134,6 +134,8 @@ CSS = """
   .ask .panel-title { font-size: 1.3rem; margin: 0; }
   .ask small { color: __SOFT__; display: block; }
   [class*="st-key-flags_"] button { white-space: normal; height: auto; max-width: 100%; text-align: left; }
+  .site-footer { text-align: center; color: __SOFT__; font-size: .85rem; margin: 40px 0 8px; padding-top: 14px;
+                 border-top: 1px solid __EDGE__; }
   .pip svg { display: block; max-width: 100%; height: auto; overflow: visible;
              filter: drop-shadow(0 0 2px rgba(130,160,255,.7)); }
   .pip.think svg { animation: pip-sway 3.2s ease-in-out infinite; transform-origin: 40% 95%; }
@@ -755,6 +757,7 @@ def main() -> None:
         results_screen()
     else:
         home_screen()
+    st.markdown('<div class="site-footer">Created · © 2026 by Aryan Rajguru.</div>', unsafe_allow_html=True)
 
 
 main()
