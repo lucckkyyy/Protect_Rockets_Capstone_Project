@@ -6,11 +6,14 @@ Run with:   streamlit run app.py
 from __future__ import annotations
 
 import html
+import os
+import time
 
 import streamlit as st
 
 import api_client
 import detector
+import facts
 import game_logic as gl
 import mascot
 import stats as pstats
@@ -121,6 +124,12 @@ CSS = """
   .banner.bad { background: #3a1620; border-color: #E5484D; }
   .banner.pip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .banner.pip .bn { flex: 1 1 160px; min-width: 0; }
+  .fact-card { background: linear-gradient(135deg, __CARD__, #16275a); border: 1px solid __GOLD__; border-radius: 18px;
+               padding: 20px 24px; margin: 14px 0 18px; animation: fact-in .5s ease-out; }
+  .fact-card .fk { color: __GOLD__; font-weight: 700; letter-spacing: .04em; margin-bottom: 6px; }
+  .fact-card .ft { font-size: 1.12rem; line-height: 1.55; }
+  .load-status { color: __SOFT__; text-align: center; margin: 4px 0 2px; }
+  @keyframes fact-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .ask { display: flex; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
   .ask .panel-title { font-size: 1.3rem; margin: 0; }
   .ask small { color: __SOFT__; display: block; }
@@ -223,7 +232,7 @@ def start_game() -> None:
     st.session_state.game = gl.new_game(role=role, name=name)
     st.session_state.detections = {}
     st.session_state.recorded = False
-    st.session_state.screen = "play"
+    st.session_state.screen = "loading"      # fake loading screen with "Did you know?" first
 
 
 def change_role() -> None:
@@ -664,13 +673,59 @@ def results_screen() -> None:
         st.balloons()
 
 
+# (target %, share of the total time, status line): 0-30, 30-60, 60-75, then 75-100
+LOAD_STAGES = ((30, .24, "Loading your inbox..."), (60, .27, "Writing the emails..."),
+               (75, .27, "Hiding the red flags..."), (100, .22, "Almost ready for liftoff..."))
+
+
+def load_seconds() -> float:
+    try:
+        return max(0.0, float(os.environ.get("PHISHGUARD_LOAD_SECONDS", "9")))
+    except ValueError:
+        return 9.0
+
+
+def loading_screen() -> None:
+    """A short, deliberately fake loading screen. Each stage shows a different 'Did you know?' fact."""
+    role = st.session_state.get("role")
+    if st.session_state.get("game") is None or role not in gl.ROLES:
+        st.session_state.screen = "home"
+        st.rerun()
+    total = load_seconds()
+    st.markdown(
+        f'<div class="hero"><div class="rocket">🚀</div><h1>Preparing your <span>mission</span></h1>'
+        f'<p>{esc(gl.ROLES[role]["label"])} mission</p></div>', unsafe_allow_html=True)
+    fact_box = st.empty()
+    status = st.empty()
+    bar = st.progress(0, text="0%")
+    for _ in range(30):          # blank out leftover home-screen widgets (Streamlit keeps them until the run ends)
+        st.empty()
+    shown = facts.pick(role, len(LOAD_STAGES))
+    done = 0
+    for (target, share, label), fact in zip(LOAD_STAGES, shown):
+        fact_box.markdown(
+            f'<div class="fact-card"><div class="fk">💡 DID YOU KNOW?</div><div class="ft">{esc(fact)}</div></div>',
+            unsafe_allow_html=True)
+        status.markdown(f'<div class="load-status">{label}</div>', unsafe_allow_html=True)
+        steps = target - done
+        for pct in range(done + 1, target + 1):
+            if total:
+                time.sleep(total * share / steps)
+            bar.progress(pct, text=f"{pct}%")
+        done = target
+    st.session_state.screen = "play"
+    st.rerun()
+
+
 def main() -> None:
     init_state()
     screen = st.session_state.screen
     if screen == "results" and st.session_state.game is not None:
         record_profile(st.session_state.game)    # before the sidebar so its rank is up to date
     sidebar()
-    if screen == "play":
+    if screen == "loading":
+        loading_screen()
+    elif screen == "play":
         play_screen()
     elif screen == "results":
         results_screen()
