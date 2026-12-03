@@ -12,6 +12,7 @@ import streamlit as st
 import api_client
 import detector
 import game_logic as gl
+import mascot
 import stats as pstats
 
 # ---- Branding: change these two lines to rename the game --------------------
@@ -118,6 +119,19 @@ CSS = """
   .banner { border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; border: 1px solid; }
   .banner.ok { background: #12351f; border-color: #2EA043; }
   .banner.bad { background: #3a1620; border-color: #E5484D; }
+  .banner.pip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .banner.pip .bn { flex: 1 1 160px; min-width: 0; }
+  .ask { display: flex; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .ask .panel-title { font-size: 1.3rem; margin: 0; }
+  .ask small { color: __SOFT__; display: block; }
+  .pip svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+  .pip.think svg { animation: pip-sway 3.2s ease-in-out infinite; transform-origin: 40% 95%; }
+  .pip.happy svg { animation: pip-hop .55s ease-out 3; transform-origin: 40% 95%; }
+  .pip.sad svg { animation: pip-shake .5s ease-in-out 2; transform-origin: 40% 95%; }
+  @keyframes pip-sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  @keyframes pip-hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-12px); } }
+  @keyframes pip-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { .pip svg { animation: none !important; } }
   .banner h3 { margin: 0 0 4px; font-size: 1.25rem; }
   .chip { display: inline-block; background: #0B1530; border: 1px solid __EDGE__; border-radius: 999px;
           padding: 2px 11px; margin: 4px 6px 0 0; font-size: .82rem; }
@@ -430,8 +444,11 @@ def toolkit(q: dict, game: gl.GameState) -> None:
 
 
 def verdict_row(game: gl.GameState) -> None:
-    st.markdown('<div class="panel-title" style="margin-top:14px">⚖️ What is your call?</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="ask">{mascot.html("think", 185)}'
+        '<div><div class="panel-title">What do you think?</div>'
+        '<small>Is this email Low Risk or High Risk?</small></div></div>',
+        unsafe_allow_html=True)
     a, b = st.columns(2, gap="medium")
     i = game.index
     a.button("🟢 Low Risk", key=f"verdict_low_{i}", on_click=answer, args=("Low Risk",), use_container_width=True)
@@ -497,9 +514,11 @@ def feedback(q: dict, game: gl.GameState) -> None:
 
     if result.correct:
         msg = "Nice catch!" if q["answer"] == "High Risk" else "Good call, this one is genuine."
-        st.markdown(f'<div class="banner ok"><h3>✅ {msg}</h3>{points_chips(result)}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="banner ok pip">{mascot.html("happy", 165)}'
+                    f'<div class="bn"><h3>✅ {msg}</h3>{points_chips(result)}</div></div>', unsafe_allow_html=True)
     else:
-        st.markdown(f'<div class="banner bad"><h3>❌ Not quite</h3>The correct answer was <b>{q["answer"]}</b>.</div>',
+        st.markdown(f'<div class="banner bad pip">{mascot.html("sad", 165)}'
+                    f'<div class="bn"><h3>❌ Not quite</h3>The correct answer was <b>{q["answer"]}</b>.</div></div>',
                     unsafe_allow_html=True)
 
     a, b, c = st.columns(3)
