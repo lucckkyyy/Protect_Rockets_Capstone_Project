@@ -6,6 +6,7 @@ Run with:   streamlit run app.py
 from __future__ import annotations
 
 import html
+import importlib
 import os
 import time
 
@@ -17,6 +18,14 @@ import facts
 import game_logic as gl
 import mascot
 import stats as pstats
+
+# After an update, a hosted Streamlit app can keep an OLDER copy of a helper file in memory while the
+# newer app.py is already running (that shows up as an AttributeError/TypeError). If a helper is
+# missing something this file needs, reload it from disk so everything matches.
+for _module, _needs in ((gl, ("flag_choices", "FLAG_CHOICES")), (facts, ("pick",)), (mascot, ("html",)),
+                        (pstats, ("is_local_host",)), (api_client, ("detect",)), (detector, ("HIGH",))):
+    if not all(hasattr(_module, _n) for _n in _needs):
+        importlib.reload(_module)
 
 # ---- Branding: change these two lines to rename the game --------------------
 APP_NAME = "Aware Rockets"
@@ -757,7 +766,7 @@ def main() -> None:
         results_screen()
     else:
         home_screen()
-    st.markdown('<div class="site-footer">Created · © 2026 by Aryan Rajguru.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-footer">Created · © 2026 by Aryan Rajguru</div>', unsafe_allow_html=True)
 
 
 main()
