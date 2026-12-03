@@ -46,7 +46,11 @@ FACTS: dict[str, list[str]] = {
 }
 
 
-def pick(role: str, n: int = 4, rng: random.Random | None = None) -> list[str]:
-    """n different facts for a role, in random order (a fresh mix every launch)."""
+def pick(role: str, n: int = 1, rng: random.Random | None = None, exclude: str | None = None) -> list[str]:
+    """n different facts for a role, in random order (a fresh pick every launch).
+
+    `exclude` is the fact shown last time, so the same one never appears twice in a row.
+    """
     pool = FACTS.get(role) or FACTS["student"]
-    return (rng or random).sample(pool, min(n, len(pool)))
+    options = [f for f in pool if f != exclude] or pool
+    return (rng or random).sample(options, min(n, len(options)))

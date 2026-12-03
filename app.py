@@ -37,7 +37,7 @@ CSS = """
   [data-testid="stMetricValue"] { font-family: 'Poppins', system-ui, sans-serif; }
   [data-testid="stIconMaterial"], .material-symbols-rounded { font-family: 'Material Symbols Rounded' !important; }
   footer, #MainMenu { visibility: hidden; }
-  .block-container { padding-top: 1.4rem; max-width: 1180px; }
+  .block-container { padding-top: 4rem; max-width: 1180px; }
 
   /* ---------- hero ---------- */
   .hero { position: relative; overflow: hidden; text-align: center; padding: 46px 24px 40px;
@@ -243,6 +243,13 @@ def change_role() -> None:
 
 def go_home() -> None:
     st.session_state.screen = "home"
+    st.session_state.flash = None
+
+
+def home_button(key: str) -> None:
+    left, _ = st.columns([1, 4])
+    with left:
+        st.button("🏠 Home", key=key, on_click=go_home, use_container_width=True)
 
 
 def use_hint(index: int) -> None:
@@ -310,8 +317,7 @@ def sidebar() -> None:
         profile = load_profile()
         st.caption(f"🎖️ Rank: **{pstats.rank_for(profile['xp'])}** · {profile['xp']} XP")
         st.divider()
-        st.caption("Detector: remote service" if api_client.remote_url() else "Detector: built-in rule engine")
-        st.caption("All emails are fictional. No real links are ever opened.")
+        st.caption("Part of the Protect Rockets project")
 
 
 def profile_panel() -> None:
@@ -339,7 +345,7 @@ def home_screen() -> None:
     st.markdown(
         f"""<div class="hero"><div class="rocket">🚀</div>
         <h1>Aware <span>Rockets</span></h1>
-        <p>Can you spot the phish? Investigate fictional emails, make the call and protect your campus inbox.</p>
+        <p>Can you spot the phish? Investigate suspicious emails, make the call and protect your campus inbox.</p>
         </div>""", unsafe_allow_html=True)
 
     st.markdown('<div class="step-title"><b>1</b>Who&#39;s playing?</div>', unsafe_allow_html=True)
@@ -406,7 +412,7 @@ def email_window(q: dict, game: gl.GameState) -> None:
     me = esc(game.player_name) if game.player_name else "me"
     st.markdown(
         f"""<div class="mail">
-        <div class="mail-bar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="t">Inbox · Northfield University (fictional)</span></div>
+        <div class="mail-bar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="t">Inbox · Northfield University</span></div>
         <div class="mail-head"><div class="avatar">{initial}</div><div class="mail-meta">
           <div class="subj">{esc(q["subject"])}</div>
           <div class="from"><b>{esc(q["sender_name"])}</b> &lt;{esc(q["sender_email"])}&gt;</div>
@@ -574,6 +580,7 @@ def play_screen() -> None:
         st.session_state.screen = "home" if game is None else "results"
         st.rerun()
     q = game.current
+    home_button("home_play")
     hud(game)
     st.markdown(f'<div class="level-tag">Email {game.index + 1} of {game.total_rounds} · {q["level"].title()}</div>',
                 unsafe_allow_html=True)
@@ -615,6 +622,7 @@ def results_screen() -> None:
         st.session_state.screen = "home"
         st.rerun()
     record_profile(game)
+    home_button("home_results")
     icon, headline = game.mission_status()
     who = f", {game.player_name}" if game.player_name else ""
     st.markdown(
@@ -687,26 +695,27 @@ def load_seconds() -> float:
 
 
 def loading_screen() -> None:
-    """A short, deliberately fake loading screen. Each stage shows a different 'Did you know?' fact."""
+    """A short, deliberately fake loading screen. Shows one 'Did you know?' fact the whole time."""
     role = st.session_state.get("role")
     if st.session_state.get("game") is None or role not in gl.ROLES:
         st.session_state.screen = "home"
         st.rerun()
     total = load_seconds()
+    home_button("home_loading")
     st.markdown(
         f'<div class="hero"><div class="rocket">🚀</div><h1>Preparing your <span>mission</span></h1>'
         f'<p>{esc(gl.ROLES[role]["label"])} mission</p></div>', unsafe_allow_html=True)
-    fact_box = st.empty()
+    fact = facts.pick(role, 1, exclude=st.session_state.get("last_fact"))[0]
+    st.session_state.last_fact = fact
+    st.markdown(
+        f'<div class="fact-card"><div class="fk">💡 DID YOU KNOW?</div><div class="ft">{esc(fact)}</div></div>',
+        unsafe_allow_html=True)
     status = st.empty()
     bar = st.progress(0, text="0%")
     for _ in range(30):          # blank out leftover home-screen widgets (Streamlit keeps them until the run ends)
         st.empty()
-    shown = facts.pick(role, len(LOAD_STAGES))
     done = 0
-    for (target, share, label), fact in zip(LOAD_STAGES, shown):
-        fact_box.markdown(
-            f'<div class="fact-card"><div class="fk">💡 DID YOU KNOW?</div><div class="ft">{esc(fact)}</div></div>',
-            unsafe_allow_html=True)
+    for target, share, label in LOAD_STAGES:
         status.markdown(f'<div class="load-status">{label}</div>', unsafe_allow_html=True)
         steps = target - done
         for pct in range(done + 1, target + 1):
